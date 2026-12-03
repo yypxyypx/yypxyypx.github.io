@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Puxin Yan</title>
+  <meta name="description" content="Puxin Yan — Ph.D. student at The University of Hong Kong working on embodied AI and generative simulation.">
+  <meta name="author" content="Puxin Yan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Puxin Yan">
+  <meta property="og:description" content="Ph.D. student at The University of Hong Kong · Embodied AI · Generative Simulation">
+  <meta property="og:url" content="https://yypxyypx.github.io/">
+  <meta property="og:image" content="https://yypxyypx.github.io/assets/img/avatar.jpg">
+  <link rel="canonical" href="https://yypxyypx.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SourceSerif4-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Apply the saved / system colour theme before first paint (avoids a white flash in dark mode). -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ===== Icon sprite (line icons, referenced below with <use href="#i-…">) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l.9-4.2A8 8 0 1 1 20 12Z"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+</svg>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Puxin Yan</a>
+    <nav class="toc" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode">
+      <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+      <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="page">
+  <main class="content">
+
+    <!-- ---------- Hero: photo, name and links ---------- -->
+    <section class="hero" id="top">
+      <img class="portrait" src="assets/img/portrait.jpg" alt="Photo of Puxin Yan" width="232" height="290">
+      <div class="hero-text">
+        <h1 class="name">Puxin Yan</h1>
+        <p class="role">Ph.D. Student</p>
+        <p class="affil">
+          <a href="https://www.cds.hku.hk/">School of Computing and Data Science</a><br>
+          <a href="https://www.hku.hk/">The University of Hong Kong</a>
+        </p>
+        <ul class="links">
+          <!-- Email is assembled by JavaScript so simple spam bots cannot read it. -->
+          <li><svg class="icon"><use href="#i-mail"/></svg><a class="js-email" data-user="puxin.yan" data-domain="connect.hku.hk" href="#">puxin.yan [at] connect.hku.hk</a></li>
+            <li><svg class="icon"><use href="#i-scholar"/></svg><a href="https://scholar.google.com/citations?user=34Nmz0MAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><svg class="icon"><use href="#i-code"/></svg><a href="https://github.com/yypxyypx">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- About ---------- -->
+    <section id="about" class="section">
+      <div class="section-head"><h2>About</h2><span class="rule"></span></div>
+      <div class="prose">
+        <p>
+          I am a first-year Ph.D. student at the <a href="https://www.cds.hku.hk/">School of Computing and Data Science</a>,
+          <a href="https://www.hku.hk/">HKU</a>, advised by
+          <a href="https://www.ai.hku.hk/people/academic-staff/gaosh">Prof. Shenghua Gao</a>.
+          I am also a research intern at <a href="https://www.horizon.auto/">Horizon Robotics</a>.
+          Before that, I received my B.Eng. from the <a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a>, in 2026.
+        </p>
+        <p>
+          My research focuses on Embodied AI and Generative Simulation. I am interested in building realistic,
+          interactive and physically plausible virtual worlds, and in using them to scale up data for robot learning.
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- News ---------- -->
+    <section id="news" class="section">
+      <div class="section-head"><h2>News</h2><span class="rule"></span></div>
+      <!-- data-limit = how many items to show before "Show all". -->
+      <ul class="news" data-limit="5">
+        <li><time>Dec 2026</time><span>Our <a href="#pub-videosgr"><em>VideoSGR</em></a> is accepted to <strong>AAAI 2027</strong>.</span></li>
+        <li><time>Dec 2026</time><span>Released <a href="#pub-realmobility"><em>RealMobility-117K</em></a>, a dataset of 117,130 realistic articulated objects. The paper and dataset are now public.</span></li>
+        <li><time>Sep 2026</time><span>Started my Ph.D. at <a href="https://www.hku.hk/">HKU</a>, advised by Prof. Shenghua Gao.</span></li>
+        <li><time>May 2026</time><span><a href="#pub-halo"><em>HALO</em></a> is accepted to <strong>ICML 2026</strong>.</span></li>
+        <li><time>Mar 2026</time><span>Joined <a href="https://www.horizon.auto/">Horizon Robotics</a> as a research intern.</span></li>
+        <li><time>Dec 2025</time><span>Released <a href="#pub-mindv"><em>MIND-V</em></a>, a hierarchical world model for long-horizon robotic manipulation.</span></li>
+        <li><time>Aug 2025</time><span><a href="#pub-rpddiff"><em>RPD-Diff</em></a> is accepted to <strong>BMVC 2025</strong>.</span></li>
+      </ul>
+      <button class="text-btn js-news-toggle" type="button" hidden>Show all news</button>
+    </section>
+
+    <!-- ---------- Publications ---------- -->
+    <section id="publications" class="section">
+      <div class="section-head">
+        <h2>Publications</h2><span class="rule"></span>
+        <!-- The Selected / All switch hides itself while every paper is marked data-selected. -->
+        <div class="seg" role="group" aria-label="Filter publications">
+          <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
+          <button type="button" data-filter="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <p class="note">* Equal contribution &nbsp;·&nbsp; ‡ Project leader &nbsp;·&nbsp; † Corresponding author</p>
+
+      <!--
+        One <article class="pub"> per paper. To add a paper, copy a whole block.
+        - data-selected  : keep it to show the paper under "Selected".
+        - data-video     : optional short mp4 that plays when the mouse hovers over the paper.
+        - <span class="me">: your own name (shown in bold).
+      -->
+      <div class="pubs">
+
+        <article class="pub" id="pub-realmobility" data-selected>
+          <a class="pub-thumb" href="https://arxiv.org/abs/2611.41540" data-video="assets/video/realmobility.mp4">
+            <img src="assets/img/pub-realmobility.jpg" alt="RealMobility-117K teaser: a collection of articulated 3D objects" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.41540">RealMobility-117K: A Realistic Articulated Object Dataset via Aligning Video Motion with 3D Generation</a></h3>
+            <p class="authors"><span class="me">Puxin Yan</span>, Hui-Ze Tan, Yuanzheng Zhao, Liu Liu, Hongyi Chen, Badi Li, Ruicheng Zhang, Sicheng Yu, Zhizhong Su, Wei Sui, Yi Ma, Yuan Liu, Yizhou Yu, Shenghua Gao</p>
+            <p class="venue"><span class="venue-name">arXiv preprint, 2026</span><span class="badge badge-dataset">Dataset</span></p>
+            <p class="tldr">Aligns part motion from video generation with detailed 3D generation, producing 117,130 realistic articulated objects in 89 categories that can be used directly in robot simulation.</p>
+            <div class="pub-links">
+              <a class="btn" href="https://arxiv.org/abs/2611.41540">Paper</a>
+              <a class="btn" href="https://github.com/yypxyypx/RealMobility-117K">Code</a>
+              <a class="btn" href="https://huggingface.co/datasets/yypx123/RealMobility-117K">Dataset</a>
+              <a class="btn" href="https://huggingface.co/yypx123/RealMobility-Particulate">Model</a>
+              <button class="btn js-bib" type="button">BibTeX</button>
+            </div>
+            <div class="bib" hidden>
+              <button class="copy" type="button" aria-label="Copy BibTeX"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre>@article{yan2026realmobility,
+  title   = {RealMobility-117K: A Realistic Articulated Object Dataset via Aligning Video Motion with 3D Generation},
+  author  = {Puxin Yan and Hui-Ze Tan and Yuanzheng Zhao and Liu Liu and Hongyi Chen and Badi Li and Ruicheng Zhang and Sicheng Yu and Zhizhong Su and Wei Sui and Yi Ma and Yuan Liu and Yizhou Yu and Shenghua Gao},
+  journal = {arXiv preprint arXiv:2611.41540},
+  year    = {2026}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" id="pub-videosgr" data-selected>
+          <a class="pub-thumb" href="https://arxiv.org/abs/2612.03521">
+            <img src="assets/img/pub-videosgr.jpg" alt="VideoSGR pipeline" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2612.03521">VideoSGR: Joint Semantic–Geometric Reinforcement for 3D-Consistent Video Generation</a></h3>
+            <p class="authors"><span class="me">Puxin Yan</span>*, Hui-Ze Tan*, Tianxin Huang, Heiteur Li, Xinjie Wang, Zhizhong Su, Wei Sui, Liu Liu‡, Shenghua Gao†</p>
+            <p class="venue"><span class="venue-name">AAAI 2027</span></p>
+            <p class="tldr">GRPO post-training that rewards semantic and depth consistency at 3D-reprojected correspondences across frames, making Wan 2.1 and SANA-Video more 3D-consistent without losing visual quality.</p>
+            <div class="pub-links">
+              <a class="btn" href="https://arxiv.org/abs/2612.03521">Paper</a>
+              <button class="btn js-bib" type="button">BibTeX</button>
+            </div>
+            <div class="bib" hidden>
+              <button class="copy" type="button" aria-label="Copy BibTeX"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre>@inproceedings{yan2027videosgr,
+  title     = {VideoSGR: Joint Semantic--Geometric Reinforcement for 3D-Consistent Video Generation},
+  author    = {Puxin Yan and Hui-Ze Tan and Tianxin Huang and Heiteur Li and Xinjie Wang and Zhizhong Su and Wei Sui and Liu Liu and Shenghua Gao},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" id="pub-halo" data-selected>
+          <a class="pub-thumb" href="https://arxiv.org/abs/2602.21157">
+            <img src="assets/img/pub-halo.jpg" alt="HALO architecture" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2602.21157">HALO: A Unified Vision-Language-Action Model for Embodied Multimodal Chain-of-Thought Reasoning</a></h3>
+            <p class="authors">Quanxin Shou*, Fangqi Zhu*, Shawn Chen, <span class="me">Puxin Yan</span>, Zhengyang Yan, Yikun Miao, Xiaoyi Pang, Zicong Hong, Ruikai Shi, Hao Huang, Jie Zhang, Song Guo</p>
+            <p class="venue"><span class="venue-name">ICML 2026</span></p>
+            <p class="tldr">A unified VLA model that reasons step by step in text, predicts a visual subgoal, and then predicts actions, with one Mixture-of-Transformers expert for each.</p>
+            <div class="pub-links">
+              <a class="btn" href="https://arxiv.org/abs/2602.21157">Paper</a>
+              <button class="btn js-bib" type="button">BibTeX</button>
+            </div>
+            <div class="bib" hidden>
+              <button class="copy" type="button" aria-label="Copy BibTeX"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre>@inproceedings{shou2026halo,
+  title     = {HALO: A Unified Vision-Language-Action Model for Embodied Multimodal Chain-of-Thought Reasoning},
+  author    = {Quanxin Shou and Fangqi Zhu and Shawn Chen and Puxin Yan and Zhengyang Yan and Yikun Miao and Xiaoyi Pang and Zicong Hong and Ruikai Shi and Hao Huang and Jie Zhang and Song Guo},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" id="pub-mindv" data-selected>
+          <a class="pub-thumb" href="https://arxiv.org/abs/2512.06628">
+            <img src="assets/img/pub-mindv.jpg" alt="MIND-V framework" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2512.06628">MIND-V: Hierarchical World Model for Long-Horizon Robotic Manipulation with RL-based Physical Alignment</a></h3>
+            <p class="authors">Ruicheng Zhang, Mingyang Zhang, Jun Zhou, Xiaofan Liu, Zunnan Xu, Zhizhou Zhong, <span class="me">Puxin Yan</span>, Haocheng Luo, Xiu Li†</p>
+            <p class="venue"><span class="venue-name">arXiv preprint, 2025</span></p>
+            <p class="tldr">Connects VLM task planning with video generation to synthesize long-horizon manipulation videos, then uses RL post-training to keep them physically plausible.</p>
+            <div class="pub-links">
+              <a class="btn" href="https://arxiv.org/abs/2512.06628">Paper</a>
+              <a class="btn" href="https://github.com/Richard-Zhang-AI/MIND-V">Code</a>
+              <button class="btn js-bib" type="button">BibTeX</button>
+            </div>
+            <div class="bib" hidden>
+              <button class="copy" type="button" aria-label="Copy BibTeX"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre>@article{zhang2025mindv,
+  title   = {MIND-V: Hierarchical World Model for Long-Horizon Robotic Manipulation with RL-based Physical Alignment},
+  author  = {Ruicheng Zhang and Mingyang Zhang and Jun Zhou and Xiaofan Liu and Zunnan Xu and Zhizhou Zhong and Puxin Yan and Haocheng Luo and Xiu Li},
+  journal = {arXiv preprint arXiv:2512.06628},
+  year    = {2025}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" id="pub-rpddiff" data-selected>
+          <a class="pub-thumb" href="https://bmvc2025.bmva.org/proceedings/83/">
+            <img src="assets/img/pub-rpddiff.jpg" alt="RPD-Diff results under non-uniform haze" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://bmvc2025.bmva.org/proceedings/83/">RPD-Diff: Region-Adaptive Physics-Guided Diffusion Model for Visibility Enhancement under Dense and Non-Uniform Haze</a></h3>
+            <p class="authors">Ruicheng Zhang*, <span class="me">Puxin Yan</span>*, Zeyu Zhang, Yicheng Chang, Hongyi Chen, Zhi Jin†</p>
+            <p class="venue"><span class="venue-name">BMVC 2025</span></p>
+            <p class="tldr">A physics-guided diffusion model for dehazing that adjusts the denoising strength patch by patch under dense, non-uniform haze.</p>
+            <div class="pub-links">
+              <a class="btn" href="https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_83/paper.pdf">Paper</a>
+              <a class="btn" href="https://arxiv.org/abs/2508.16956">arXiv</a>
+              <button class="btn js-bib" type="button">BibTeX</button>
+            </div>
+            <div class="bib" hidden>
+              <button class="copy" type="button" aria-label="Copy BibTeX"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre>@inproceedings{zhang2025rpddiff,
+  title     = {RPD-Diff: Region-Adaptive Physics-Guided Diffusion Model for Visibility Enhancement under Dense and Non-Uniform Haze},
+  author    = {Ruicheng Zhang and Puxin Yan and Zeyu Zhang and Yicheng Chang and Hongyi Chen and Zhi Jin},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2025}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---------- Experience ---------- -->
+    <section id="experience" class="section">
+      <div class="section-head"><h2>Experience</h2><span class="rule"></span></div>
+
+      <h4 class="subhead">Education</h4>
+      <ul class="timeline">
+        <li>
+          <span class="logo" aria-hidden="true">HKU</span>   <!-- or: <img class="logo" src="assets/img/logo-hku.png" alt=""> -->
+          <div>
+            <p class="t-org"><a href="https://www.hku.hk/">The University of Hong Kong</a></p>
+            <p class="t-role">Ph.D. in Computer Science · Advisor: <a href="https://www.ai.hku.hk/people/academic-staff/gaosh">Prof. Shenghua Gao</a></p>
+          </div>
+          <span class="t-date">2026 – Present</span>
+        </li>
+        <li>
+          <span class="logo logo-sm" aria-hidden="true">SYSU</span>
+          <div>
+            <p class="t-org"><a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a></p>
+            <p class="t-role">B.Eng. in Intelligence Science and Technology · School of Intelligent Systems Engineering</p>
+          </div>
+          <span class="t-date">2022 – 2026</span>
+        </li>
+      </ul>
+
+      <h4 class="subhead">Industry</h4>
+      <ul class="timeline">
+        <li>
+          <span class="logo" aria-hidden="true">H</span>
+          <div>
+            <p class="t-org"><a href="https://www.horizon.auto/">Horizon Robotics</a></p>
+            <p class="t-role">Research Intern</p>
+          </div>
+          <span class="t-date">Mar 2026 – Present</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---------- Optional sections, ready to switch on (also add them to the sidebar nav) ----------
+    <section id="honors" class="section">
+      <div class="section-head"><h2>Honors &amp; Awards</h2><span class="rule"></span></div>
+      <ul class="dated">
+        <li><span>Award name, Organisation</span><time>2026</time></li>
+      </ul>
+    </section>
+
+    <section id="service" class="section">
+      <div class="section-head"><h2>Academic Service</h2><span class="rule"></span></div>
+      <dl class="service">
+        <dt>Conference Reviewer</dt><dd>CVPR, ICCV, NeurIPS</dd>
+      </dl>
+    </section>
+    -->
+
+    <footer class="footer">
+      <span>© <span class="js-year">2026</span> Puxin Yan</span>
+      <span>Last updated: Dec 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
